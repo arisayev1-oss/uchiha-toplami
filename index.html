@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahdam Sport - Bosh sahifa</title>
+    <style>
+    :root {
+        --primary: #ff4d00;
+        --primary-dark: #e04400;
+        --dark: #0f172a;
+        --dark-light: #1e293b;
+        --light: #f8fafc;
+        --gray: #64748b;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --white: #ffffff;
+        --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--light); color: var(--dark); line-height: 1.6; overflow-x: hidden; }
+    header { background-color: var(--dark); color: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .navbar { max-width: 1280px; margin: 0 auto; padding: 0.9rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+    .logo { font-size: 1.65rem; font-weight: 800; color: var(--white); text-decoration: none; letter-spacing: 1px; }
+    .logo span { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .menu-toggle { display: none; background: transparent; border: 1px solid #334155; color: var(--white); font-size: 1.4rem; line-height: 1; padding: 0.45rem 0.75rem; border-radius: 8px; cursor: pointer; }
+    .nav-links { display: flex; list-style: none; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--white); text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 0.98rem; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .account-btn { background: #1e293b; color: var(--white); border: 1px solid #334155; padding: 0.52rem 1rem; border-radius: 30px; cursor: pointer; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+    .account-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .cart-btn { background: var(--primary); color: var(--white); border: none; padding: 0.55rem 1.1rem; border-radius: 30px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: background 0.3s; font-size: 0.92rem; }
+    .cart-btn:hover { background: var(--primary-dark); }
+    .cart-count { background: var(--white); color: var(--primary); padding: 2px 7px; border-radius: 50%; font-size: 0.8rem; font-weight: 800; }
+    .hero { background: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.88)), url('images/hero_gym.jpg') center/cover no-repeat; color: var(--white); padding: 5.5rem 2rem; text-align: center; }
+    .hero-content { max-width: 850px; margin: 0 auto; }
+    .hero h1 { font-size: 3.2rem; margin-bottom: 1.2rem; line-height: 1.2; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { font-size: 1.15rem; color: #cbd5e1; margin-bottom: 2rem; }
+    .hero-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.8rem 1.6rem; border-radius: 8px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.3s; font-size: 1rem; text-align: center; }
+    .btn-primary { background: var(--primary); color: var(--white); }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+    .btn-outline:hover { background: var(--white); color: var(--dark); }
+    .btn-success { background: var(--success); color: var(--white); }
+    .btn-success:hover { background: #059669; }
+    .btn-danger { background: var(--danger); color: var(--white); }
+    .btn-danger:hover { background: #dc2626; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 3.5rem 2rem; }
+    .section-title { text-align: center; margin-bottom: 2.5rem; }
+    .section-title h2 { font-size: 2.3rem; color: var(--dark); margin-bottom: 0.5rem; }
+    .section-title p { color: var(--gray); font-size: 1.08rem; max-width: 680px; margin: 0 auto; }
+    .challenge-banner { background: linear-gradient(135deg, var(--dark), #2d3748); color: var(--white); border-radius: var(--radius); padding: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; box-shadow: var(--shadow); margin-bottom: 3rem; }
+    .challenge-banner h3 { font-size: 1.85rem; margin-bottom: 1rem; color: var(--primary); line-height: 1.3; }
+    .challenge-banner ul { list-style: none; margin-bottom: 1.5rem; }
+    .challenge-banner ul li { margin-bottom: 0.7rem; font-size: 1.03rem; }
+    .challenge-banner img { width: 100%; border-radius: var(--radius); max-height: 320px; object-fit: cover; }
+    .filter-bar { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
+    .filter-btn { padding: 0.6rem 1.3rem; border: 2px solid #cbd5e1; background: var(--white); border-radius: 30px; cursor: pointer; font-weight: 600; color: var(--dark); transition: all 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.8rem; }
+    .product-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s; display: flex; flex-direction: column; }
+    .product-card:hover { transform: translateY(-5px); }
+    .product-img { width: 100%; height: 220px; object-fit: cover; }
+    .product-info { padding: 1.4rem; flex-grow: 1; display: flex; flex-direction: column; }
+    .product-category { font-size: 0.8rem; text-transform: uppercase; color: var(--primary); font-weight: 700; }
+    .product-title { font-size: 1.2rem; margin: 0.45rem 0; color: var(--dark); }
+    .product-desc { color: var(--gray); font-size: 0.95rem; margin-bottom: 1rem; flex-grow: 1; }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid #e2e8f0; flex-wrap: wrap; }
+    .product-price { font-size: 1.2rem; font-weight: 800; color: var(--dark); }
+    .level-card { background: var(--white); border-radius: var(--radius); padding: 2rem; margin-bottom: 1.8rem; box-shadow: var(--shadow); border-left: 6px solid var(--primary); }
+    .level-card.beginner { border-left-color: var(--success); }
+    .level-card.intermediate { border-left-color: var(--warning); }
+    .level-card.advanced { border-left-color: var(--danger); }
+    .badge { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+    .badge-beginner { background: var(--success); }
+    .badge-intermediate { background: var(--warning); }
+    .badge-advanced { background: var(--danger); }
+    .workout-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+    .exercise-item { background: #f1f5f9; padding: 1.2rem; border-radius: 10px; display: flex; flex-direction: column; gap: 0.45rem; }
+    .exercise-meta { font-size: 0.9rem; color: var(--primary); font-weight: 600; }
+    .challenge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; margin-bottom: 2.5rem; }
+    .upload-box { background: var(--white); padding: 1.8rem; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; border: 2px dashed #cbd5e1; }
+    .upload-box input[type="file"] { margin-top: 0.5rem; width: 100%; max-width: 280px; }
+    .preview-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 8px; margin-top: 1rem; display: none; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); gap: 10px; margin: 1.5rem 0; }
+    .day-box { background: var(--white); border: 2px solid #cbd5e1; border-radius: 10px; padding: 0.85rem 0.4rem; text-align: center; cursor: pointer; font-weight: 700; transition: all 0.2s; user-select: none; font-size: 0.92rem; }
+    .day-box:hover { border-color: var(--primary); }
+    .day-box.completed { background: var(--success); color: var(--white); border-color: var(--success); }
+    .progress-container { background: #e2e8f0; border-radius: 30px; height: 28px; width: 100%; overflow: hidden; margin: 1.2rem 0; }
+    .progress-bar { background: linear-gradient(90deg, var(--primary), var(--success)); height: 100%; width: 0%; color: var(--white); text-align: center; line-height: 28px; font-weight: 700; font-size: 0.88rem; transition: width 0.4s ease; white-space: nowrap; }
+    .reward-box { background: linear-gradient(135deg, #10b981, #047857); color: var(--white); padding: 2rem; border-radius: var(--radius); text-align: center; display: none; margin-top: 2rem; box-shadow: var(--shadow); }
+    .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); justify-content: center; align-items: center; padding: 1rem; }
+    .modal-content { background: var(--white); padding: 2rem; border-radius: var(--radius); width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; position: relative; box-shadow: var(--shadow); }
+    .close-modal { position: absolute; right: 16px; top: 12px; font-size: 1.8rem; cursor: pointer; color: var(--gray); line-height: 1; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.8rem 0; border-bottom: 1px solid #e2e8f0; }
+    .contact-form { background: var(--white); padding: 2.2rem; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 700px; margin: 0 auto; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.95rem; }
+    .form-group input, .form-group textarea { width: 100%; padding: 0.8rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+    .status-msg { margin-top: 0.9rem; font-weight: 600; text-align: center; font-size: 0.95rem; }
+    .account-info-box { background: #f1f5f9; padding: 1rem; border-radius: 10px; margin-bottom: 1rem; }
+    .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .auth-tab { flex: 1; padding: 0.65rem; border: 2px solid #cbd5e1; background: var(--white); border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .auth-tab.active { background: var(--dark); color: var(--white); border-color: var(--dark); }
+    footer { background: var(--dark); color: #cbd5e1; padding: 3rem 2rem 1.5rem; margin-top: 3.5rem; }
+    .footer-content { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+    .footer-section h4 { color: var(--white); margin-bottom: 0.8rem; font-size: 1.15rem; }
+    .footer-bottom { text-align: center; padding-top: 1.25rem; border-top: 1px solid #334155; font-size: 0.9rem; }
+
+    /* Telefonga qulay moslashuv (Mobile Responsive) */
+    @media (max-width: 768px) {
+        .navbar { padding: 0.75rem 1rem; gap: 0.5rem; }
+        .logo { font-size: 1.25rem; }
+        .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+        .account-btn { padding: 0.45rem 0.75rem; font-size: 0.82rem; }
+        .cart-btn { padding: 0.45rem 0.8rem; font-size: 0.85rem; }
+        .nav-links {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            margin-top: 0.4rem;
+            padding-top: 0.4rem;
+            border-top: 1px solid #334155;
+            order: 3;
+        }
+        .nav-links.open { display: flex; }
+        .nav-links li a {
+            display: block;
+            padding: 0.8rem 0.4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 1rem;
+        }
+        .hero { padding: 3.2rem 1rem; }
+        .hero h1 { font-size: 1.9rem; margin-bottom: 0.85rem; }
+        .hero p { font-size: 0.98rem; margin-bottom: 1.5rem; }
+        .hero-btns { flex-direction: column; width: 100%; }
+        .hero-btns .btn { width: 100%; }
+        .container { padding: 1.8rem 1rem; }
+        .section-title { margin-bottom: 1.6rem; }
+        .section-title h2 { font-size: 1.6rem; }
+        .section-title p { font-size: 0.96rem; }
+        .challenge-banner { grid-template-columns: 1fr; padding: 1.4rem 1.1rem; gap: 1.2rem; margin-bottom: 1.8rem; }
+        .challenge-banner h3 { font-size: 1.35rem; }
+        .challenge-banner ul li { font-size: 0.94rem; }
+        .challenge-banner .btn { width: 100%; }
+        .challenge-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+        .product-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+        .product-img { height: 200px; }
+        .product-footer { flex-direction: column; align-items: stretch; }
+        .product-footer .btn { width: 100%; }
+        .filter-bar { gap: 0.5rem; }
+        .filter-btn { padding: 0.5rem 0.95rem; font-size: 0.88rem; }
+        .level-card { padding: 1.3rem 1rem; }
+        .workout-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+        .calendar-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        .day-box { padding: 0.65rem 0.2rem; font-size: 0.8rem; }
+        .day-box small { font-size: 0.68rem; }
+        .contact-form { padding: 1.4rem 1.1rem; }
+        .modal-content { padding: 1.35rem 1.1rem; }
+        .cart-item { flex-direction: column; align-items: flex-start; }
+        footer { padding: 2rem 1rem 1.2rem; margin-top: 2rem; }
+    }
+</style>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">SHAHDAM <span>SPORT</span></a>
+        <div class="nav-actions">
+            <button class="account-btn" id="accountBtn" onclick="openAccountModal()">👤 Kirish</button>
+            <button class="cart-btn" onclick="openCart()">Savat <span class="cart-count">0</span></button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Bosh sahifa</a></li>
+            <li><a href="shop.html" class="">Do'kon</a></li>
+            <li><a href="workouts.html" class="">Mashqlar</a></li>
+            <li><a href="challenge.html" class="">30 Kunlik Chellenj</a></li>
+            <li><a href="about.html" class="">Biz haqimizda</a></li>
+            <li><a href="contact.html" class="">Aloqa</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>O'z Uyingizda <span>Kuchli</span> Bo'ling!</h1>
+        <p>Shahdam Sport — professional mashq stollari, uyda shug'ullanish uchun trenajyorlar va bosqichma-bosqich mashqlar platformasi. 1 oy qoldirmasdan mashq qiling va sovg'aga bepul trenajyor oling!</p>
+        <div class="hero-btns">
+            <a href="shop.html" class="btn btn-primary">Trenajyorlarni ko'rish</a>
+            <a href="challenge.html" class="btn btn-outline">30 kunlik chellenjga qo'shilish</a>
+        </div>
+    </div>
+</section>
+<main class="container">
+    <div class="challenge-banner">
+        <div>
+            <h3>1 Oy Qoldirmay Mashq Qiling — Bepul Trenajyor Yutib Oling!</h3>
+            <ul>
+                <li>✅ Mashqni boshlashdan oldin "Before" rasmingizni yuklang</li>
+                <li>✅ 30 kun davomida uy mashqlaridan tosh ko'tarishgacha bajaring</li>
+                <li>✅ 1 oydan keyin "After" natija rasmingizni joylang</li>
+                <li>🎁 Shartlarni to'liq bajarganlarga Shahdam Sport tomonidan <strong>bepul trenajyor</strong> sovg'a qilinadi!</li>
+            </ul>
+            <a href="challenge.html" class="btn btn-success">Chellenjni hozir boshlash</a>
+        </div>
+        <div><img src="images/bench_main.jpg" alt="Shahdam Sport Mashq Stoli"></div>
+    </div>
+    <div class="section-title">
+        <h2>Eng Ommabop Mashq Stollari va Trenajyorlar</h2>
+        <p>Uyingizda qulay va xavfsiz shug'ullanish uchun tanlangan top mahsulotlar.</p>
+    </div>
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="images/bench_main.jpg" alt="Ko'p funksiyali mashq stoli" class="product-img">
+            <div class="product-info">
+                <span class="product-category">Mashq stoli</span>
+                <h3 class="product-title">Shahdam Pro-X Mashq Stoli</h3>
+                <p class="product-desc">Burchagi 7 xil darajada sozlanadi. Shtanga, gantel va press mashqlari uchun ideal.</p>
+                <div class="product-footer"><span class="product-price">1 850 000 so'm</span><button class="btn btn-primary" style="padding:0.6rem 1rem;" onclick="addToCart(1, 'Shahdam Pro-X Mashq Stoli', 1850000, 'images/bench_main.jpg')">Savatga</button></div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/bench_adjustable.jpg" alt="Yig'iladigan mashq stoli" class="product-img">
+            <div class="product-info">
+                <span class="product-category">Mashq stoli</span>
+                <h3 class="product-title">Compact Fold-Bench 300</h3>
+                <p class="product-desc">Kam joy egallaydi, yig'ib qo'yish oson. Uy sharoitida foydalanish uchun qulay.</p>
+                <div class="product-footer"><span class="product-price">1 290 000 so'm</span><button class="btn btn-primary" style="padding:0.6rem 1rem;" onclick="addToCart(2, 'Compact Fold-Bench 300', 1290000, 'images/bench_adjustable.jpg')">Savatga</button></div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/dumbbells.jpg" alt="Gantellar to'plami" class="product-img">
+            <div class="product-info">
+                <span class="product-category">Toshlar va Gantellar</span>
+                <h3 class="product-title">Sozlanuvchi Gantel (2x20 kg)</h3>
+                <p class="product-desc">Boshlang'ichdan professional darajaga o'tish uchun vazni o'zgartiriladigan to'plam.</p>
+                <div class="product-footer"><span class="product-price">950 000 so'm</span><button class="btn btn-primary" style="padding:0.6rem 1rem;" onclick="addToCart(3, 'Sozlanuvchi Gantel (2x20 kg)', 950000, 'images/dumbbells.jpg')">Savatga</button></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>SHAHDAM SPORT</h4>
+            <p>Uyingiz uchun sifatli mashq stollari, trenajyorlar va bosqichma-bosqich mashq dasturlari. 30 kun tinmay mashq qiling va bepul trenajyor yutib oling!</p>
+        </div>
+        <div class="footer-section">
+            <h4>Bo'limlar</h4>
+            <ul style="list-style:none; line-height:2;">
+                <li><a href="shop.html" style="color:#cbd5e1;text-decoration:none;">Mashq stollari va trenajyorlar</a></li>
+                <li><a href="workouts.html" style="color:#cbd5e1;text-decoration:none;">Boshlang'ichdan professionalgacha</a></li>
+                <li><a href="challenge.html" style="color:#cbd5e1;text-decoration:none;">30 kunlik sovg'ali chellenj</a></li>
+                <li><a href="contact.html" style="color:#cbd5e1;text-decoration:none;">Aloqa</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Aloqa</h4>
+            <p>Manzil: Toshkent sh., Chilonzor tumani</p>
+            <p>Telefon: +998 90 123 45 67</p>
+            <p>Email: info@shahdamsport.uz</p>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Shahdam Sport. Barcha huquqlar himoyalangan.</div>
+</footer>
+
+<!-- Savat Modali -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeCart()">&times;</span>
+        <h2 style="margin-bottom:0.8rem;">Sizning savatingiz</h2>
+        <div id="cartItemsContainer" style="margin: 0.8rem 0;"></div>
+        <div style="display:flex; justify-content:space-between; font-size:1.15rem; font-weight:bold; margin: 1.2rem 0; padding-top:0.8rem; border-top:2px solid #e2e8f0;">
+            <span>Jami:</span><span id="cartTotal">0 so'm</span>
+        </div>
+        <div class="form-group">
+            <label for="orderAddress">Yetkazib berish manzili (ixtiyoriy)</label>
+            <input type="text" id="orderAddress" placeholder="Shahar, tuman, ko'cha...">
+        </div>
+        <button class="btn btn-primary" style="width:100%;" id="checkoutBtn" onclick="checkout()">Telegram'ga buyurtma yuborish</button>
+        <p id="cartStatusMsg" class="status-msg"></p>
+    </div>
+</div>
+
+<!-- Akkaunt Modali (Kirish / Ro'yxatdan o'tish / Profil) -->
+<div id="accountModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeAccountModal()">&times;</span>
+        <div id="authSection">
+            <h2 style="margin-bottom:1rem;">Shahdam Sport — Akkaunt</h2>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Kirish</button>
+                <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Ro'yxatdan o'tish</button>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginPhone">Telefon raqamingiz</label>
+                    <input type="tel" id="loginPhone" required placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label for="loginPass">Parol</label>
+                    <input type="password" id="loginPass" required placeholder="Parolingiz">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Kirish</button>
+            </form>
+            <form id="registerForm" style="display:none;" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regName">Ismingiz</label>
+                    <input type="text" id="regName" required placeholder="Masalan: Azizbek">
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Telefon raqamingiz</label>
+                    <input type="tel" id="regPhone" required placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label for="regPass">Parol o'ylab toping</label>
+                    <input type="password" id="regPass" required minlength="4" placeholder="Kamida 4 ta belgi">
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%;">Ro'yxatdan o'tish</button>
+            </form>
+            <p id="authStatusMsg" class="status-msg"></p>
+        </div>
+        <div id="profileSection" style="display:none;">
+            <h2 style="margin-bottom:1rem;">Mening profilim</h2>
+            <div class="account-info-box">
+                <p><strong>👤 Ism:</strong> <span id="profName"></span></p>
+                <p><strong>📞 Telefon:</strong> <span id="profPhone"></span></p>
+                <p><strong>🔥 Chellenj progressi:</strong> <span id="profDays">0</span>/30 kun</p>
+            </div>
+            <a href="challenge.html" class="btn btn-primary" style="width:100%; margin-bottom:0.75rem;">30 kunlik chellenjga o'tish</a>
+            <button class="btn btn-danger" style="width:100%;" onclick="logout()">Akkauntdan chiqish</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    // Telegram bot sozlamalari (contact.html dan olingan)
+    const BOT_TOKEN = "8607308030:AAGzlWBvwrW2Q1K9CT6__5TU6e7p-9wuVkc";
+    const CHAT_ID = "9005911824";
+
+    // Telegram'ga matn yuborish
+    async function sendTelegramMessage(text) {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: CHAT_ID, text: text })
+        });
+        return await res.json();
+    }
+
+    // Telegram'ga rasm (File/Blob) yuborish
+    async function sendTelegramPhoto(file, caption) {
+        const formData = new FormData();
+        formData.append("chat_id", CHAT_ID);
+        formData.append("photo", file);
+        if (caption) formData.append("caption", caption);
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
+            method: "POST",
+            body: formData
+        });
+        return await res.json();
+    }
+
+    // --- AKKAUNT TIZIMI (localStorage) ---
+    function getUsers() {
+        return JSON.parse(localStorage.getItem('shahdam_users')) || [];
+    }
+    function getCurrentUser() {
+        return JSON.parse(localStorage.getItem('shahdam_current_user')) || null;
+    }
+    function setCurrentUser(user) {
+        if (user) {
+            localStorage.setItem('shahdam_current_user', JSON.stringify(user));
+        } else {
+            localStorage.removeItem('shahdam_current_user');
+        }
+        updateAccountUI();
+    }
+    function updateAccountUI() {
+        const btn = document.getElementById('accountBtn');
+        const user = getCurrentUser();
+        if (btn) {
+            btn.textContent = user ? ("👤 " + user.name.split(" ")[0]) : "👤 Kirish";
+        }
+    }
+    function openAccountModal() {
+        const modal = document.getElementById('accountModal');
+        const authSec = document.getElementById('authSection');
+        const profSec = document.getElementById('profileSection');
+        const user = getCurrentUser();
+        if (user) {
+            authSec.style.display = 'none';
+            profSec.style.display = 'block';
+            document.getElementById('profName').textContent = user.name;
+            document.getElementById('profPhone').textContent = user.phone;
+            const days = JSON.parse(localStorage.getItem('shahdam_days')) || [];
+            document.getElementById('profDays').textContent = days.length;
+        } else {
+            authSec.style.display = 'block';
+            profSec.style.display = 'none';
+        }
+        document.getElementById('authStatusMsg').textContent = '';
+        modal.style.display = 'flex';
+    }
+    function closeAccountModal() {
+        const modal = document.getElementById('accountModal');
+        if (modal) modal.style.display = 'none';
+    }
+    function switchAuthTab(tab) {
+        document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+        document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+        document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+        document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+        document.getElementById('authStatusMsg').textContent = '';
+    }
+    function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const pass = document.getElementById('regPass').value;
+        const msgEl = document.getElementById('authStatusMsg');
+        const users = getUsers();
+        if (users.find(u => u.phone === phone)) {
+            msgEl.style.color = '#dc2626';
+            msgEl.textContent = "Bu telefon raqam allaqachon ro'yxatdan o'tgan!";
+            return;
+        }
+        const newUser = { name, phone, pass };
+        users.push(newUser);
+        localStorage.setItem('shahdam_users', JSON.stringify(users));
+        setCurrentUser({ name, phone });
+        sendTelegramMessage(`🆕 Shahdam Sport — Yangi foydalanuvchi\n👤 Ism: ${name}\n📞 Tel: ${phone}`).catch(() => {});
+        msgEl.style.color = '#059669';
+        msgEl.textContent = "Ro'yxatdan o'tdingiz!";
+        setTimeout(() => { openAccountModal(); }, 500);
+    }
+    function handleLogin(e) {
+        e.preventDefault();
+        const phone = document.getElementById('loginPhone').value.trim();
+        const pass = document.getElementById('loginPass').value;
+        const msgEl = document.getElementById('authStatusMsg');
+        const users = getUsers();
+        const found = users.find(u => u.phone === phone && u.pass === pass);
+        if (!found) {
+            msgEl.style.color = '#dc2626';
+            msgEl.textContent = "Telefon raqam yoki parol noto'g'ri!";
+            return;
+        }
+        setCurrentUser({ name: found.name, phone: found.phone });
+        msgEl.style.color = '#059669';
+        msgEl.textContent = "Xush kelibsiz, " + found.name + "!";
+        setTimeout(() => { openAccountModal(); }, 400);
+    }
+    function logout() {
+        setCurrentUser(null);
+        closeAccountModal();
+    }
+
+    // --- SAVAT VA BUYURTMA (Telegram'ga yuborish bilan) ---
+    let cart = JSON.parse(localStorage.getItem('shahdam_cart')) || [];
+    function updateCartCount() {
+        const counts = document.querySelectorAll('.cart-count');
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        counts.forEach(el => el.textContent = totalItems);
+    }
+    function addToCart(id, name, price, image) {
+        const existing = cart.find(item => item.id === id);
+        if (existing) { existing.qty += 1; } else { cart.push({ id, name, price, image, qty: 1 }); }
+        localStorage.setItem('shahdam_cart', JSON.stringify(cart));
+        updateCartCount();
+        alert('"' + name + '" savatga qo\'shildi!');
+    }
+    function openCart() {
+        const modal = document.getElementById('cartModal');
+        const container = document.getElementById('cartItemsContainer');
+        const totalEl = document.getElementById('cartTotal');
+        const statusEl = document.getElementById('cartStatusMsg');
+        if (!modal) return;
+        if (statusEl) statusEl.textContent = '';
+        container.innerHTML = '';
+        let total = 0;
+        if (cart.length === 0) {
+            container.innerHTML = '<p style="text-align:center; padding:1.5rem 0;">Savat bo‘sh.</p>';
+        } else {
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                container.innerHTML += '<div class="cart-item"><div><strong>' + item.name + '</strong><br><small>' + item.price.toLocaleString() + " so'm x " + item.qty + '</small></div><button onclick="removeFromCart(' + index + ')" style="background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;">O\'chirish</button></div>';
+            });
+        }
+        totalEl.textContent = total.toLocaleString() + " so'm";
+        modal.style.display = 'flex';
+    }
+    function closeCart() { const modal = document.getElementById('cartModal'); if (modal) modal.style.display = 'none'; }
+    function removeFromCart(index) { cart.splice(index, 1); localStorage.setItem('shahdam_cart', JSON.stringify(cart)); updateCartCount(); openCart(); }
+
+    async function checkout() {
+        const statusEl = document.getElementById('cartStatusMsg');
+        if (cart.length === 0) {
+            alert("Savat bo'sh! Avval mahsulot tanlang.");
+            return;
+        }
+        const user = getCurrentUser();
+        if (!user) {
+            closeCart();
+            openAccountModal();
+            const msgEl = document.getElementById('authStatusMsg');
+            msgEl.style.color = '#ff4d00';
+            msgEl.textContent = "Buyurtma berish uchun avval akkauntingizga kiring yoki ro'yxatdan o'ting!";
+            return;
+        }
+        const address = (document.getElementById('orderAddress')?.value || '').trim();
+        let total = 0;
+        const lines = cart.map((item, i) => {
+            total += item.price * item.qty;
+            return `${i + 1}. ${item.name} — ${item.qty} dona (${(item.price * item.qty).toLocaleString()} so'm)`;
+        }).join("\n");
+
+        const text =
+            "🛒 Shahdam Sport — YANGI BUYURTMA\n" +
+            "👤 Mijoz: " + user.name + "\n" +
+            "📞 Tel: " + user.phone + "\n" +
+            (address ? ("📍 Manzil: " + address + "\n") : "") +
+            "\n📦 Mahsulotlar:\n" + lines +
+            "\n\n💰 Jami: " + total.toLocaleString() + " so'm";
+
+        const btn = document.getElementById('checkoutBtn');
+        btn.disabled = true;
+        statusEl.style.color = '#0f172a';
+        statusEl.textContent = "Buyurtma Telegram'ga yuborilmoqda...";
+
+        try {
+            const data = await sendTelegramMessage(text);
+            if (data.ok) {
+                statusEl.style.color = '#059669';
+                statusEl.textContent = "Buyurtmangiz qabul qilindi va Telegram'ga yuborildi!";
+                cart = [];
+                localStorage.setItem('shahdam_cart', JSON.stringify(cart));
+                updateCartCount();
+                setTimeout(() => { closeCart(); btn.disabled = false; }, 1200);
+            } else {
+                statusEl.style.color = '#dc2626';
+                statusEl.textContent = "Xatolik: " + (data.description || "Telegram bot sozlamalarini tekshiring.");
+                btn.disabled = false;
+            }
+        } catch (err) {
+            statusEl.style.color = '#dc2626';
+            statusEl.textContent = "Internet ulanishida xatolik yuz berdi.";
+            btn.disabled = false;
+        }
+    }
+
+    // --- DO'KON FILTRI ---
+    function filterProducts(category) {
+        const cards = document.querySelectorAll('.product-card');
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => { btn.classList.remove('active'); if (btn.dataset.filter === category) btn.classList.add('active'); });
+        cards.forEach(card => { card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none'; });
+    }
+
+    // --- 30 KUNLIK CHELLENJ (Telegram'ga xabar + rasm yuborish bilan) ---
+    function initChallenge() {
+        const calendar = document.getElementById('calendarGrid');
+        if (!calendar) return;
+        let completedDays = JSON.parse(localStorage.getItem('shahdam_days')) || [];
+        calendar.innerHTML = '';
+        for (let i = 1; i <= 30; i++) {
+            const dayBox = document.createElement('div');
+            dayBox.className = 'day-box' + (completedDays.includes(i) ? ' completed' : '');
+            dayBox.innerHTML = i + '-kun<br><small>' + (completedDays.includes(i) ? '✓' : 'Boshlash') + '</small>';
+            dayBox.onclick = () => toggleDay(i);
+            calendar.appendChild(dayBox);
+        }
+        const beforeSaved = localStorage.getItem('shahdam_before_img');
+        const afterSaved = localStorage.getItem('shahdam_after_img');
+        if (beforeSaved) { const img = document.getElementById('beforePreview'); if (img) { img.src = beforeSaved; img.style.display = 'block'; } }
+        if (afterSaved) { const img = document.getElementById('afterPreview'); if (img) { img.src = afterSaved; img.style.display = 'block'; } }
+        updateProgress();
+    }
+
+    function toggleDay(day) {
+        const user = getCurrentUser();
+        let completedDays = JSON.parse(localStorage.getItem('shahdam_days')) || [];
+        const wasEmpty = completedDays.length === 0;
+        let added = false;
+
+        if (completedDays.includes(day)) {
+            completedDays = completedDays.filter(d => d !== day);
+        } else {
+            completedDays.push(day);
+            added = true;
+        }
+        localStorage.setItem('shahdam_days', JSON.stringify(completedDays));
+        initChallenge();
+
+        const who = user ? `${user.name} (${user.phone})` : "Mehmon (akkauntsiz)";
+        if (added && (wasEmpty || day === 1)) {
+            sendTelegramMessage(`🔥 Shahdam Sport — Chellenj BOSHLANDI!\n👤 Ishtirokchi: ${who}\n📅 1-kun belgilandi (${completedDays.length}/30)`).catch(() => {});
+        } else if (added && completedDays.length === 30) {
+            sendTelegramMessage(`🏆 Shahdam Sport — 30 KUNLIK CHELLENJ TUGATILDI!\n👤 Ishtirokchi: ${who}\n✅ 30/30 kun bajarildi!`).catch(() => {});
+        }
+    }
+
+    function handleImageUpload(inputId, previewId, storageKey, labelName) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        input.addEventListener('change', async function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById(previewId);
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+                try { localStorage.setItem(storageKey, e.target.result); } catch (err) {}
+                updateProgress();
+            };
+            reader.readAsDataURL(file);
+
+            // Rasmni Telegram botga yuborish
+            const user = getCurrentUser();
+            const who = user ? `${user.name} (${user.phone})` : "Mehmon (akkauntsiz)";
+            const statusEl = document.getElementById(inputId + 'Status');
+            if (statusEl) {
+                statusEl.style.color = '#0f172a';
+                statusEl.textContent = "Rasm Telegram'ga yuborilmoqda...";
+            }
+            try {
+                const caption = `📸 Shahdam Sport — Chellenj rasmi (${labelName})\n👤 Ishtirokchi: ${who}`;
+                const data = await sendTelegramPhoto(file, caption);
+                if (statusEl) {
+                    if (data.ok) {
+                        statusEl.style.color = '#059669';
+                        statusEl.textContent = "Rasm Telegram'ga yuborildi!";
+                    } else {
+                        statusEl.style.color = '#dc2626';
+                        statusEl.textContent = "Telegram'ga yuborishda xatolik: " + (data.description || '');
+                    }
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.style.color = '#dc2626';
+                    statusEl.textContent = "Internet xatosi: rasm yuborilmadi.";
+                }
+            }
+        });
+    }
+
+    function updateProgress() {
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('challengeStatus');
+        const rewardBox = document.getElementById('rewardBox');
+        if (!progressBar) return;
+        const completedDays = JSON.parse(localStorage.getItem('shahdam_days')) || [];
+        const beforeImg = document.getElementById('beforePreview')?.style.display === 'block';
+        const afterImg = document.getElementById('afterPreview')?.style.display === 'block';
+        const percent = Math.round((completedDays.length / 30) * 100);
+        progressBar.style.width = percent + '%';
+        progressBar.textContent = completedDays.length + '/30 (' + percent + '%)';
+        if (completedDays.length === 30 && beforeImg && afterImg) {
+            statusText.innerHTML = "Tabriklaymiz! Barcha shartlar bajarildi!";
+            rewardBox.style.display = 'block';
+        } else {
+            rewardBox.style.display = 'none';
+            let missing = [];
+            if (completedDays.length < 30) missing.push((30 - completedDays.length) + " kun mashq");
+            if (!beforeImg) missing.push("mashqdan oldingi rasm");
+            if (!afterImg) missing.push("1 oydan keyingi rasm");
+            statusText.innerHTML = "Sovg'a olish uchun qoldi: <strong>" + missing.join(', ') + "</strong>.";
+        }
+    }
+
+    function resetChallenge() {
+        if (confirm("30 kunlik natijalarni tozalab, boshidan boshlamoqchimisiz?")) {
+            localStorage.removeItem('shahdam_days');
+            localStorage.removeItem('shahdam_before_img');
+            localStorage.removeItem('shahdam_after_img');
+            location.reload();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateAccountUI();
+        updateCartCount();
+        initChallenge();
+        handleImageUpload('beforeUpload', 'beforePreview', 'shahdam_before_img', 'Before / Boshlanish');
+        handleImageUpload('afterUpload', 'afterPreview', 'shahdam_after_img', 'After / 1 oydan keyin');
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('open');
+                menuToggle.textContent = isOpen ? '✕' : '☰';
+                menuToggle.setAttribute('aria-expanded', isOpen);
+            });
+        }
+    });
+</script>
+
+
+</body>
+</html>
