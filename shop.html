@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do'kon - Shahdam Sport</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">SHAHDAM <span>SPORT</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="">Bosh sahifa</a></li>
+            <li><a href="shop.html" class="active">Do'kon (Trenajyorlar)</a></li>
+            <li><a href="workouts.html" class="">Mashqlar</a></li>
+            <li><a href="challenge.html" class="">30 Kunlik Chellenj</a></li>
+            <li><a href="about.html" class="">Biz haqimizda</a></li>
+            <li><a href="contact.html" class="">Aloqa</a></li>
+        </ul>
+        <button class="cart-btn" onclick="openCart()">Savat <span class="cart-count">0</span></button>
+    </nav>
+</header>
+
+
+    <main class="container">
+        <div class="section-title">
+            <h2>Mashq Stollari va Trenajyorlar Katalogi</h2>
+            <p>Uyingiz uchun ishonchli va mustahkam sport anjomlarini tanlang.</p>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all" onclick="filterProducts('all')">Barchasi</button>
+            <button class="filter-btn" data-filter="bench" onclick="filterProducts('bench')">Mashq stollari</button>
+            <button class="filter-btn" data-filter="weights" onclick="filterProducts('weights')">Gantel va Shtanga</button>
+            <button class="filter-btn" data-filter="home" onclick="filterProducts('home')">Uy trenajyorlari</button>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card" data-category="bench">
+                <img src="images/bench_main.jpg" alt="Shahdam Pro-X" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Mashq stoli</span>
+                    <h3 class="product-title">Shahdam Pro-X Mashq Stoli</h3>
+                    <p class="product-desc">Maksimal yuklama 300 kg. Ko'krak, yelka va press uchun ko'p funksiyali stol.</p>
+                    <div class="product-footer">
+                        <span class="product-price">1 850 000 so'm</span>
+                        <button class="btn btn-primary" style="padding:0.5rem 1rem;" onclick="addToCart(1, 'Shahdam Pro-X Mashq Stoli', 1850000, 'images/bench_main.jpg')">Savatga</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="bench">
+                <img src="images/bench_adjustable.jpg" alt="Compact Fold-Bench 300" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Mashq stoli</span>
+                    <h3 class="product-title">Compact Fold-Bench 300</h3>
+                    <p class="product-desc">Yig'iladigan konstruksiya. Kichik xonadonlar uchun eng qulay mashq stoli.</p>
+                    <div class="product-footer">
+                        <span class="product-price">1 290 000 so'm</span>
+                        <button class="btn btn-primary" style="padding:0.5rem 1rem;" onclick="addToCart(2, 'Compact Fold-Bench 300', 1290000, 'images/bench_adjustable.jpg')">Savatga</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="weights">
+                <img src="images/dumbbells.jpg" alt="Sozlanuvchi Gantel" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Gantel va Shtanga</span>
+                    <h3 class="product-title">Sozlanuvchi Gantel (2x20 kg)</h3>
+                    <p class="product-desc">Qo'lda sirpanmaydigan qoplama. Vaznni 2 kg dan 20 kg gacha o'zgartirish mumkin.</p>
+                    <div class="product-footer">
+                        <span class="product-price">950 000 so'm</span>
+                        <button class="btn btn-primary" style="padding:0.5rem 1rem;" onclick="addToCart(3, 'Sozlanuvchi Gantel (2x20 kg)', 950000, 'images/dumbbells.jpg')">Savatga</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="weights">
+                <img src="images/barbell.jpg" alt="Olimpiya Shtanga" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Gantel va Shtanga</span>
+                    <h3 class="product-title">Olimpiya Shtanga To'plami (80 kg)</h3>
+                    <p class="product-desc">Professional mashq stollari bilan ishlash uchun rezina qoplamali blinlar va grif.</p>
+                    <div class="product-footer">
+                        <span class="product-price">2 400 000 so'm</span>
+                        <button class="btn btn-primary" style="padding:0.5rem 1rem;" onclick="addToCart(4, 'Olimpiya Shtanga To\'plami (80 kg)', 2400000, 'images/barbell.jpg')">Savatga</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="home">
+                <img src="images/pullup_bar.jpg" alt="Turnik va Brus" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Uy trenajyorlari</span>
+                    <h3 class="product-title">3-in-1 Devor Turnik va Brus</h3>
+                    <p class="product-desc">Turnik, brus va press uchun birlashtirilgan uy trenajyori. 200 kg gacha ko'taradi.</p>
+                    <div class="product-footer">
+                        <span class="product-price">580 000 so'm</span>
+                        <button class="btn btn-primary" style="padding:0.5rem 1rem;" onclick="addToCart(5, '3-in-1 Devor Turnik va Brus', 580000, 'images/pullup_bar.jpg')">Savatga</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="home">
+                <img src="images/resistance_bands.jpg" alt="Rezina espander" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Uy trenajyorlari</span>
+                    <h3 class="product-title">Boshlang'ich Mashq Rezinalari</h3>
+                    <p class="product-desc">Tosh ko'tarishdan oldin mushaklarni chiniqtirish uchun 5 xil qattiqlikdagi espander.</p>
+                    <div class="product-footer">
+                        <span class="product-price">180 000 so'm</span>
+                        <button class="btn btn-primary" style="padding:0.5rem 1rem;" onclick="addToCart(6, 'Boshlang\'ich Mashq Rezinalari', 180000, 'images/resistance_bands.jpg')">Savatga</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>SHAHDAM SPORT</h4>
+            <p>Uyingiz uchun sifatli mashq stollari, trenajyorlar va bosqichma-bosqich mashq dasturlari. 30 kun tinmay mashq qiling va bepul trenajyor yutib oling!</p>
+        </div>
+        <div class="footer-section">
+            <h4>Bo'limlar</h4>
+            <ul style="list-style:none; line-height:2;">
+                <li><a href="shop.html" style="color:#cbd5e1;text-decoration:none;">Mashq stollari va trenajyorlar</a></li>
+                <li><a href="workouts.html" style="color:#cbd5e1;text-decoration:none;">Boshlang'ichdan professionalgacha</a></li>
+                <li><a href="challenge.html" style="color:#cbd5e1;text-decoration:none;">30 kunlik sovg'ali chellenj</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Aloqa</h4>
+            <p>Manzil: Toshkent sh., Chilonzor tumani</p>
+            <p>Telefon: +998 90 123 45 67</p>
+            <p>Email: info@shahdamsport.uz</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Shahdam Sport. Barcha huquqlar himoyalangan.
+    </div>
+</footer>
+
+<!-- Savat Modal -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeCart()">&times;</span>
+        <h2>Sizning savatingiz</h2>
+        <div id="cartItemsContainer" style="margin: 1rem 0;"></div>
+        <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:bold; margin: 1.5rem 0;">
+            <span>Jami:</span>
+            <span id="cartTotal">0 so'm</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="checkout()">Buyurtma berish</button>
+    </div>
+</div>
+<script src="js/app.js"></script>
+
+</body>
+</html>

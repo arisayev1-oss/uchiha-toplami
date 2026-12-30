@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Kunlik Chellenj - Shahdam Sport</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">SHAHDAM <span>SPORT</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="">Bosh sahifa</a></li>
+            <li><a href="shop.html" class="">Do'kon (Trenajyorlar)</a></li>
+            <li><a href="workouts.html" class="">Mashqlar</a></li>
+            <li><a href="challenge.html" class="active">30 Kunlik Chellenj</a></li>
+            <li><a href="about.html" class="">Biz haqimizda</a></li>
+            <li><a href="contact.html" class="">Aloqa</a></li>
+        </ul>
+        <button class="cart-btn" onclick="openCart()">Savat <span class="cart-count">0</span></button>
+    </nav>
+</header>
+
+
+    <main class="container">
+        <div class="section-title">
+            <h2>30 Kunlik Sovg'ali Chellenj</h2>
+            <p>1 oy davomida qoldirmasdan mashq qiling, boshlanish va yakuniy rasmingizni joylang va <strong>bepul trenajyor</strong> sohibiga aylaning!</p>
+        </div>
+
+        <!-- Before & After Photo Upload -->
+        <div class="challenge-grid">
+            <div class="upload-box">
+                <h3>1-qadam: Mashqdan oldingi rasm (Before)</h3>
+                <p style="color:var(--gray); margin-bottom:1rem;">1-kungi boshlang'ich holatingiz rasmini joylang.</p>
+                <input type="file" id="beforeUpload" accept="image/*">
+                <img id="beforePreview" class="preview-img" alt="Before rasm">
+            </div>
+
+            <div class="upload-box">
+                <h3>3-qadam: 1 oydan keyingi rasm (After)</h3>
+                <p style="color:var(--gray); margin-bottom:1rem;">30-kungi natijangizni ko'rish uchun rasm joylang.</p>
+                <input type="file" id="afterUpload" accept="image/*">
+                <img id="afterPreview" class="preview-img" alt="After rasm">
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div style="background:var(--white); padding:2rem; border-radius:var(--radius); box-shadow:var(--shadow);">
+            <h3>2-qadam: 30 kunlik mashqlar jadvali (har kuni belgilang)</h3>
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar">0/30 kun (0%)</div>
+            </div>
+            <p id="challengeStatus" style="font-size:1.1rem; margin-bottom:1rem;"></p>
+
+            <div id="calendarGrid" class="calendar-grid"></div>
+
+            <button onclick="resetChallenge()" class="btn" style="background:#e2e8f0; color:var(--dark); margin-top:1rem;">Natijalarni tozalash</button>
+        </div>
+
+        <!-- Reward Box -->
+        <div id="rewardBox" class="reward-box">
+            <h2>TABRIKLAYMIZ! SIZ G'OLIB BO'LDINGIZ! 🎉</h2>
+            <p style="font-size:1.2rem; margin:1rem 0;">Siz 30 kun qoldirmasdan mashq qildingiz va "Before / After" rasmlaringizni yukladingiz!</p>
+            <p><strong>Sovg'angiz:</strong> Shahdam Sport tomonidan bepul uy trenajyori!</p>
+            <p style="margin-top:1rem;">Sovg'ani olish uchun skrinshot olib, Telegram yoki telefon orqali operatorimizga yuboring: <strong>+998 90 123 45 67</strong></p>
+        </div>
+    </main>
+
+    
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>SHAHDAM SPORT</h4>
+            <p>Uyingiz uchun sifatli mashq stollari, trenajyorlar va bosqichma-bosqich mashq dasturlari. 30 kun tinmay mashq qiling va bepul trenajyor yutib oling!</p>
+        </div>
+        <div class="footer-section">
+            <h4>Bo'limlar</h4>
+            <ul style="list-style:none; line-height:2;">
+                <li><a href="shop.html" style="color:#cbd5e1;text-decoration:none;">Mashq stollari va trenajyorlar</a></li>
+                <li><a href="workouts.html" style="color:#cbd5e1;text-decoration:none;">Boshlang'ichdan professionalgacha</a></li>
+                <li><a href="challenge.html" style="color:#cbd5e1;text-decoration:none;">30 kunlik sovg'ali chellenj</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Aloqa</h4>
+            <p>Manzil: Toshkent sh., Chilonzor tumani</p>
+            <p>Telefon: +998 90 123 45 67</p>
+            <p>Email: info@shahdamsport.uz</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Shahdam Sport. Barcha huquqlar himoyalangan.
+    </div>
+</footer>
+
+<!-- Savat Modal -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeCart()">&times;</span>
+        <h2>Sizning savatingiz</h2>
+        <div id="cartItemsContainer" style="margin: 1rem 0;"></div>
+        <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:bold; margin: 1.5rem 0;">
+            <span>Jami:</span>
+            <span id="cartTotal">0 so'm</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="checkout()">Buyurtma berish</button>
+    </div>
+</div>
+<script src="js/app.js"></script>
+
+</body>
+</html>
