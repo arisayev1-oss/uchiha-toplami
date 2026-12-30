@@ -69,7 +69,7 @@
     <footer>&copy; 2026 Shahdam Sport. Barcha huquqlar himoyalangan.</footer>
 
     <script>
-        const BOT_TOKEN = "8607308030:AAGzIWbvwrW2Q1K9CT6__5TU6e7p-9wuVkc";
+        const BOT_TOKEN = "8607308030:AAGzlWBvwrW2Q1K9CT6__5TU6e7p-9wuVkc";
         const CHAT_ID = "9005911824";
 
         document.getElementById("contactForm").addEventListener("submit", async function (e) {
@@ -103,7 +103,7 @@
                     e.target.reset();
                 } else {
                     statusEl.style.color = "#dc2626";
-                    statusEl.textContent = "Yuborishda xatolik: CHAT_ID yoki bot sozlamalarini tekshiring.";
+                    statusEl.textContent = "Xatolik: " + (data.description || "CHAT_ID yoki bot sozlamalarini tekshiring.");
                 }
             } catch (err) {
                 statusEl.style.color = "#dc2626";
@@ -113,6 +113,3 @@
     </script>
 </body>
 </html>
-```[cite: 33, 35]
-
-Faylni GitHub’ga yuklaganingizdan keyin sayt orqali bitta sinov xabar yuborib, `@shahdam_sport_aloqa_bot` chatida kelganini tekshirib ko‘ring[cite: 33, 34].
