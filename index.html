@@ -97,3 +97,381 @@
     .form-group { margin-bottom: 1.5rem; }
     .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
     .form-group input, .form-group textarea { width: 100%; padding: 0.8rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    footer { background: var(--dark); color: #cbd5e1; padding: 3rem 2rem 1.5rem; margin-top: 4rem; }
+    .footer-content { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+    .footer-section h4 { color: var(--white); margin-bottom: 1rem; font-size: 1.2rem; }
+    .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid #334155; font-size: 0.9rem; }
+
+    /* Telefonga qulay moslashuv (Mobile Responsive) */
+    @media (max-width: 768px) {
+        .navbar {
+            padding: 0.85rem 1rem;
+            gap: 0.5rem;
+        }
+        .logo {
+            font-size: 1.35rem;
+        }
+        .menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-btn {
+            padding: 0.5rem 0.9rem;
+            font-size: 0.9rem;
+        }
+        .nav-links {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #334155;
+            order: 3;
+        }
+        .nav-links.open {
+            display: flex;
+        }
+        .nav-links li a {
+            display: block;
+            padding: 0.8rem 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 1rem;
+        }
+        .hero {
+            padding: 3.5rem 1.1rem;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 0.9rem;
+        }
+        .hero p {
+            font-size: 1rem;
+            margin-bottom: 1.6rem;
+        }
+        .hero-btns {
+            flex-direction: column;
+            width: 100%;
+        }
+        .hero-btns .btn {
+            width: 100%;
+        }
+        .container {
+            padding: 2rem 1rem;
+        }
+        .section-title {
+            margin-bottom: 1.8rem;
+        }
+        .section-title h2 {
+            font-size: 1.65rem;
+        }
+        .section-title p {
+            font-size: 0.98rem;
+        }
+        .challenge-banner {
+            grid-template-columns: 1fr;
+            padding: 1.5rem 1.2rem;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .challenge-banner h3 {
+            font-size: 1.4rem;
+        }
+        .challenge-banner ul li {
+            font-size: 0.95rem;
+        }
+        .challenge-banner .btn {
+            width: 100%;
+        }
+        .challenge-grid {
+            grid-template-columns: 1fr;
+        }
+        .product-grid {
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+        .product-img {
+            height: 200px;
+        }
+        .product-info {
+            padding: 1.15rem;
+        }
+        .product-footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .product-footer .btn {
+            width: 100%;
+        }
+        .modal-content {
+            padding: 1.4rem;
+        }
+        footer {
+            padding: 2.2rem 1.1rem 1.2rem;
+            margin-top: 2.5rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">SHAHDAM <span>SPORT</span></a>
+        <div class="nav-actions">
+            <button class="cart-btn" onclick="openCart()">Savat <span class="cart-count">0</span></button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Bosh sahifa</a></li>
+            <li><a href="shop.html">Do'kon (Trenajyorlar)</a></li>
+            <li><a href="workouts.html">Mashqlar</a></li>
+            <li><a href="challenge.html">30 Kunlik Chellenj</a></li>
+            <li><a href="about.html">Biz haqimizda</a></li>
+            <li><a href="contact.html">Aloqa</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>O'z Uyingizda <span>Kuchli</span> Bo'ling!</h1>
+        <p>Shahdam Sport — professional mashq stollari, uyda shug'ullanish uchun trenajyorlar va bosqichma-bosqich mashqlar platformasi. 1 oy qoldirmasdan mashq qiling va sovg'aga bepul trenajyor oling!</p>
+        <div class="hero-btns">
+            <a href="shop.html" class="btn btn-primary">Trenajyorlarni ko'rish</a>
+            <a href="challenge.html" class="btn btn-outline">30 kunlik chellenjga qo'shilish</a>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <div class="challenge-banner">
+        <div>
+            <h3>1 Oy Qoldirmay Mashq Qiling — Bepul Trenajyor Yutib Oling!</h3>
+            <ul>
+                <li>✅ Mashqni boshlashdan oldin "Before" rasmingizni yuklang</li>
+                <li>✅ 30 kun davomida uy mashqlaridan tosh ko'tarishgacha bajaring</li>
+                <li>✅ 1 oydan keyin "After" natija rasmingizni joylang</li>
+                <li>🎁 Shartlarni to'liq bajarganlarga Shahdam Sport tomonidan <strong>bepul trenajyor</strong> sovg'a qilinadi!</li>
+            </ul>
+            <a href="challenge.html" class="btn btn-success">Chellenjni hozir boshlash</a>
+        </div>
+        <div><img src="images/bench_main.jpg" alt="Shahdam Sport Mashq Stoli"></div>
+    </div>
+    <div class="section-title">
+        <h2>Eng Ommabop Mashq Stollari va Trenajyorlar</h2>
+        <p>Uyingizda qulay va xavfsiz shug'ullanish uchun tanlangan top mahsulotlar.</p>
+    </div>
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="images/bench_main.jpg" alt="Ko'p funksiyali mashq stoli" class="product-img">
+            <div class="product-info">
+                <span class="product-category">Mashq stoli</span>
+                <h3 class="product-title">Shahdam Pro-X Mashq Stoli</h3>
+                <p class="product-desc">Burchagi 7 xil darajada sozlanadi. Shtanga, gantel va press mashqlari uchun ideal.</p>
+                <div class="product-footer"><span class="product-price">1 850 000 so'm</span><button class="btn btn-primary" style="padding:0.65rem 1rem;" onclick="addToCart(1, 'Shahdam Pro-X Mashq Stoli', 1850000, 'images/bench_main.jpg')">Savatga</button></div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/bench_adjustable.jpg" alt="Yig'iladigan mashq stoli" class="product-img">
+            <div class="product-info">
+                <span class="product-category">Mashq stoli</span>
+                <h3 class="product-title">Compact Fold-Bench 300</h3>
+                <p class="product-desc">Kam joy egallaydi, yig'ib qo'yish oson. Uy sharoitida foydalanish uchun qulay.</p>
+                <div class="product-footer"><span class="product-price">1 290 000 so'm</span><button class="btn btn-primary" style="padding:0.65rem 1rem;" onclick="addToCart(2, 'Compact Fold-Bench 300', 1290000, 'images/bench_adjustable.jpg')">Savatga</button></div>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="images/dumbbells.jpg" alt="Gantellar to'plami" class="product-img">
+            <div class="product-info">
+                <span class="product-category">Toshlar va Gantellar</span>
+                <h3 class="product-title">Sozlanuvchi Gantel (2x20 kg)</h3>
+                <p class="product-desc">Boshlang'ichdan professional darajaga o'tish uchun vazni o'zgartiriladigan to'plam.</p>
+                <div class="product-footer"><span class="product-price">950 000 so'm</span><button class="btn btn-primary" style="padding:0.65rem 1rem;" onclick="addToCart(3, 'Sozlanuvchi Gantel (2x20 kg)', 950000, 'images/dumbbells.jpg')">Savatga</button></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>SHAHDAM SPORT</h4>
+            <p>Uyingiz uchun sifatli mashq stollari, trenajyorlar va bosqichma-bosqich mashq dasturlari. 30 kun tinmay mashq qiling va bepul trenajyor yutib oling!</p>
+        </div>
+        <div class="footer-section">
+            <h4>Bo'limlar</h4>
+            <ul style="list-style:none; line-height:2;">
+                <li><a href="shop.html" style="color:#cbd5e1;text-decoration:none;">Mashq stollari va trenajyorlar</a></li>
+                <li><a href="workouts.html" style="color:#cbd5e1;text-decoration:none;">Boshlang'ichdan professionalgacha</a></li>
+                <li><a href="challenge.html" style="color:#cbd5e1;text-decoration:none;">30 kunlik sovg'ali chellenj</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Aloqa</h4>
+            <p>Manzil: Toshkent sh., Chilonzor tumani</p>
+            <p>Telefon: +998 90 123 45 67</p>
+            <p>Email: info@shahdamsport.uz</p>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Shahdam Sport. Barcha huquqlar himoyalangan.</div>
+</footer>
+
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeCart()">&times;</span>
+        <h2>Sizning savatingiz</h2>
+        <div id="cartItemsContainer" style="margin: 1rem 0;"></div>
+        <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:bold; margin: 1.5rem 0;">
+            <span>Jami:</span><span id="cartTotal">0 so'm</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="checkout()">Buyurtma berish</button>
+    </div>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('shahdam_cart')) || [];
+    function updateCartCount() {
+        const counts = document.querySelectorAll('.cart-count');
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        counts.forEach(el => el.textContent = totalItems);
+    }
+    function addToCart(id, name, price, image) {
+        const existing = cart.find(item => item.id === id);
+        if (existing) { existing.qty += 1; } else { cart.push({ id, name, price, image, qty: 1 }); }
+        localStorage.setItem('shahdam_cart', JSON.stringify(cart));
+        updateCartCount();
+        alert('"' + name + '" savatga qo\'shildi!');
+    }
+    function openCart() {
+        const modal = document.getElementById('cartModal');
+        const container = document.getElementById('cartItemsContainer');
+        const totalEl = document.getElementById('cartTotal');
+        if (!modal) return;
+        container.innerHTML = '';
+        let total = 0;
+        if (cart.length === 0) {
+            container.innerHTML = '<p style="text-align:center; padding:1.5rem 0;">Savat bo‘sh.</p>';
+        } else {
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                container.innerHTML += '<div class="cart-item"><div><strong>' + item.name + '</strong><br><small>' + item.price.toLocaleString() + ' so\'m x ' + item.qty + '</small></div><button onclick="removeFromCart(' + index + ')" style="background:#ef4444;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;">O\'chirish</button></div>';
+            });
+        }
+        totalEl.textContent = total.toLocaleString() + " so'm";
+        modal.style.display = 'flex';
+    }
+    function closeCart() { const modal = document.getElementById('cartModal'); if (modal) modal.style.display = 'none'; }
+    function removeFromCart(index) { cart.splice(index, 1); localStorage.setItem('shahdam_cart', JSON.stringify(cart)); updateCartCount(); openCart(); }
+    function checkout() {
+        if (cart.length === 0) { alert("Savat bo'sh! Avval mahsulot tanlang."); return; }
+        alert("Buyurtmangiz qabul qilindi! Shahdam Sport operatori tez orada siz bilan bog'lanadi.");
+        cart = []; localStorage.setItem('shahdam_cart', JSON.stringify(cart)); updateCartCount(); closeCart();
+    }
+    function filterProducts(category) {
+        const cards = document.querySelectorAll('.product-card');
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => { btn.classList.remove('active'); if (btn.dataset.filter === category) btn.classList.add('active'); });
+        cards.forEach(card => { card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none'; });
+    }
+    function initChallenge() {
+        const calendar = document.getElementById('calendarGrid');
+        if (!calendar) return;
+        let completedDays = JSON.parse(localStorage.getItem('shahdam_days')) || [];
+        calendar.innerHTML = '';
+        for (let i = 1; i <= 30; i++) {
+            const dayBox = document.createElement('div');
+            dayBox.className = 'day-box' + (completedDays.includes(i) ? ' completed' : '');
+            dayBox.innerHTML = i + '-kun<br><small>' + (completedDays.includes(i) ? '✓ Bajarildi' : 'Boshlash') + '</small>';
+            dayBox.onclick = () => toggleDay(i);
+            calendar.appendChild(dayBox);
+        }
+        const beforeSaved = localStorage.getItem('shahdam_before_img');
+        const afterSaved = localStorage.getItem('shahdam_after_img');
+        if (beforeSaved) { const img = document.getElementById('beforePreview'); if (img) { img.src = beforeSaved; img.style.display = 'block'; } }
+        if (afterSaved) { const img = document.getElementById('afterPreview'); if (img) { img.src = afterSaved; img.style.display = 'block'; } }
+        updateProgress();
+    }
+    function toggleDay(day) {
+        let completedDays = JSON.parse(localStorage.getItem('shahdam_days')) || [];
+        if (completedDays.includes(day)) { completedDays = completedDays.filter(d => d !== day); } else { completedDays.push(day); }
+        localStorage.setItem('shahdam_days', JSON.stringify(completedDays));
+        initChallenge();
+    }
+    function handleImageUpload(inputId, previewId, storageKey) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        input.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById(previewId);
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    try { localStorage.setItem(storageKey, e.target.result); } catch (err) {}
+                    updateProgress();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+    function updateProgress() {
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('challengeStatus');
+        const rewardBox = document.getElementById('rewardBox');
+        if (!progressBar) return;
+        const completedDays = JSON.parse(localStorage.getItem('shahdam_days')) || [];
+        const beforeImg = document.getElementById('beforePreview')?.style.display === 'block';
+        const afterImg = document.getElementById('afterPreview')?.style.display === 'block';
+        const percent = Math.round((completedDays.length / 30) * 100);
+        progressBar.style.width = percent + '%';
+        progressBar.textContent = completedDays.length + '/30 kun (' + percent + '%)';
+        if (completedDays.length === 30 && beforeImg && afterImg) {
+            statusText.innerHTML = "Tabriklaymiz! Barcha shartlar bajarildi!";
+            rewardBox.style.display = 'block';
+        } else {
+            rewardBox.style.display = 'none';
+            let missing = [];
+            if (completedDays.length < 30) missing.push((30 - completedDays.length) + " kun mashq");
+            if (!beforeImg) missing.push("mashqdan oldingi rasm");
+            if (!afterImg) missing.push("1 oydan keyingi rasm");
+            statusText.innerHTML = "Sovg'a olish uchun qoldi: <strong>" + missing.join(', ') + "</strong>.";
+        }
+    }
+    function resetChallenge() {
+        if (confirm("30 kunlik natijalarni tozalab, boshidan boshlamoqchimisiz?")) {
+            localStorage.removeItem('shahdam_days');
+            localStorage.removeItem('shahdam_before_img');
+            localStorage.removeItem('shahdam_after_img');
+            location.reload();
+        }
+    }
+    function handleContactSubmit(e) {
+        e.preventDefault();
+        alert("Xabaringiz yuborildi! Shahdam Sport jamoasi sizga tez orada javob beradi.");
+        e.target.reset();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        updateCartCount();
+        initChallenge();
+        handleImageUpload('beforeUpload', 'beforePreview', 'shahdam_before_img');
+        handleImageUpload('afterUpload', 'afterPreview', 'shahdam_after_img');
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) { contactForm.addEventListener('submit', handleContactSubmit); }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('open');
+                menuToggle.textContent = isOpen ? '✕' : '☰';
+                menuToggle.setAttribute('aria-expanded', isOpen);
+            });
+        }
+    });
+</script>
+</body>
+</html>
