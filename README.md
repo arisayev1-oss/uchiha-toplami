@@ -1,2 +1,0 @@
-# Shahdam-sport
-public
